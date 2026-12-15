@@ -1,0 +1,11 @@
+# data pipeline
+pandas>=2.2
+numpy>=1.26
+tabulate>=0.9
+# forecasting and analysis
+scikit-learn>=1.5
+matplotlib>=3.8
+jupyter>=1.0
+# tests
+pytest>=8.0
+ruff>=0.6
