@@ -1,0 +1,28 @@
+{
+  "name": "foodbridge-server",
+  "version": "1.0.0",
+  "description": "FoodBridge REST API - Express + PostgreSQL",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "smoke": "node scripts/smoke-test.js",
+    "benchmark": "node scripts/benchmark.js",
+    "test": "node --test tests/http.test.js tests/cache.test.js tests/config-db.test.js tests/app.test.js tests/organizations.test.js tests/donations-requests.test.js tests/allocations.test.js tests/analytics.test.js tests/client-hosting.test.js tests/server.test.js",
+    "coverage": "c8 node --test tests/http.test.js tests/cache.test.js tests/config-db.test.js tests/app.test.js tests/organizations.test.js tests/donations-requests.test.js tests/allocations.test.js tests/analytics.test.js tests/client-hosting.test.js tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "pg": "^8.13.1",
+    "swagger-ui-dist": "^5.17.14"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3"
+  }
+}
