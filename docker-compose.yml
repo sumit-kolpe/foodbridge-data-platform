@@ -1,0 +1,41 @@
+# docker compose up --build   ->  http://localhost:8080
+# The default password is for this local setup only. Set DB_PASSWORD to change it.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: foodbridge
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-foodbridge_local}
+      POSTGRES_DB: foodbridge
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+      - ./sql:/foodbridge/sql:ro
+      - ./data/processed:/foodbridge/data/processed:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      # over TCP, so it only passes after the data is loaded
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "foodbridge"]
+      interval: 5s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: foodbridge
+      DB_PASSWORD: ${DB_PASSWORD:-foodbridge_local}
+      DB_SSL: "false"
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
